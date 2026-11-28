@@ -4,7 +4,7 @@
 packages:
   room_companion:
     url: https://github.com/fixtse/ESPHome-Room-Companion
-    ref: 8fef3b22468b45fadfda60bb110b85f6aea41366
+    ref: d391f5305756e5475ea92cefdc8e4621920dc261
     refresh: 0s
     files:
       - ONX3248G035.lite-bluetooth.yaml
@@ -12,4 +12,4 @@ packages:
 esphome:
   project:
     name: "fixtse.ESPHome Room Companion ONX3248G035 Lite Bluetooth"
-    version: "2026.11.1.45"
+    version: "2026.11.1.46"
