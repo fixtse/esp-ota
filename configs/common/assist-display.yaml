@@ -76,7 +76,14 @@ voice_assistant:
         id: assist_display_publish
         event: error
         text: !lambda return message;
-  on_idle:
+  # on_idle does not fire after every request on these bases; on_end does.
+  # Wait until the reply has finished playing, then report idle.
+  on_end:
+    - wait_until:
+        condition:
+          not:
+            voice_assistant.is_running:
+        timeout: 60s
     - script.execute:
         id: assist_display_publish
         event: idle
