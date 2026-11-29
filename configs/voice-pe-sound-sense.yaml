@@ -4,6 +4,8 @@ substitutions:
   sound_sense_channels: "2"
   sound_sense_channel: "0"
   sound_sense_capture_allowed: "!id(hardware_mute_switch).state && !id(i2s_mics).get_mute_state() && id(mww).is_ready()"
+  # Room Companion assist display: Start does nothing while muted.
+  assist_display_muted: "id(master_mute_switch).state"
 
 packages:
   # Prefix the official voice trigger, so BLE releases the shared radio first.
@@ -20,6 +22,7 @@ packages:
   local_alarm: !include common/voice-pe/timers-alarm.yaml
   sound_sense: !include common/sound_sense.yaml
   timer_display: !include common/voice-timer-display.yaml
+  assist_display: !include common/assist-display.yaml
 
 esphome:
   project:

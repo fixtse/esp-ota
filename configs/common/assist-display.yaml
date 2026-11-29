@@ -1,0 +1,113 @@
+# Shows this satellite's Assist conversations on a Room Companion panel
+# (fixtse/ESPHome-Room-Companion, Device settings → Assist → Voice satellite
+# display). The satellite keeps listening and speaking; the panel shows what
+# was heard and the reply.
+#
+# sensor.<device>_assist_display carries each pipeline event as JSON, at most
+# 255 bytes (the Home Assistant state limit):
+#   {"schema":"onx.assist.v1","n":12,"e":"stt","t":"turn on the lights"}
+# n counts events (a repeated sentence is still new), e is listen, stt, tts,
+# idle or error, t the text. The panel's microphone and Stop buttons press
+# button.<device>_assist_start / button.<device>_assist_stop.
+#
+# Both voice bases supply va (voice_assistant) and external_media_player.
+# substitutions: assist_display_muted, a C++ expression that is true while
+# the microphone is muted (Start then does nothing).
+json:
+
+globals:
+  - id: assist_display_sequence
+    type: uint32_t
+    initial_value: '0'
+
+text_sensor:
+  - platform: template
+    id: assist_display
+    name: "Assist display"
+    icon: mdi:message-processing-outline
+    entity_category: diagnostic
+    update_interval: never
+
+script:
+  - id: assist_display_publish
+    mode: queued
+    max_runs: 8
+    parameters:
+      event: string
+      text: string
+    then:
+      - lambda: |-
+          const uint32_t n = ++id(assist_display_sequence);
+          // Shorten the text (on a UTF-8 boundary) until the state fits.
+          std::string t = text;
+          std::string value;
+          for (;;) {
+            value = json::build_json([&](JsonObject root) {
+              root["schema"] = "onx.assist.v1";
+              root["n"] = n;
+              root["e"] = event;
+              root["t"] = t;
+            });
+            if (value.size() <= 255 || t.empty()) break;
+            size_t cut = t.size() > value.size() - 255 + 3 ? t.size() - (value.size() - 255) - 3 : 0;
+            while (cut > 0 && (static_cast<unsigned char>(t[cut]) & 0xC0) == 0x80) --cut;
+            t = cut == 0 ? std::string() : t.substr(0, cut) + "…";
+          }
+          id(assist_display).publish_state(value);
+
+voice_assistant:
+  on_listening:
+    - script.execute:
+        id: assist_display_publish
+        event: listen
+        text: ""
+  on_stt_end:
+    - script.execute:
+        id: assist_display_publish
+        event: stt
+        text: !lambda return x;
+  on_tts_start:
+    - script.execute:
+        id: assist_display_publish
+        event: tts
+        text: !lambda return x;
+  on_error:
+    - script.execute:
+        id: assist_display_publish
+        event: error
+        text: !lambda return message;
+  on_idle:
+    - script.execute:
+        id: assist_display_publish
+        event: idle
+        text: ""
+
+button:
+  - platform: template
+    id: assist_display_start
+    name: "Assist start"
+    icon: mdi:microphone-message
+    on_press:
+      - if:
+          condition:
+            lambda: 'return !id(va).is_running() && !(${assist_display_muted});'
+          then:
+            - voice_assistant.start:
+  - platform: template
+    id: assist_display_stop
+    name: "Assist stop"
+    icon: mdi:stop-circle-outline
+    on_press:
+      - if:
+          condition:
+            voice_assistant.is_running:
+          then:
+            - voice_assistant.stop:
+      - if:
+          condition:
+            media_player.is_announcing:
+              id: external_media_player
+          then:
+            - media_player.stop:
+                id: external_media_player
+                announcement: true

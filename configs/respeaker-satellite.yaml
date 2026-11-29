@@ -4,6 +4,8 @@ substitutions:
   sound_sense_channels: "2"
   sound_sense_channel: "0"
   sound_sense_capture_allowed: "!id(mic_mute_switch).state && id(mww).is_ready()"
+  # Room Companion assist display: Start does nothing while muted.
+  assist_display_muted: "id(mic_mute_switch).state"
   # Pinned upstream release 2026.10.3; see common/respeaker-lite/UPSTREAM.md.
   respeaker_lite_ref: 6d68e61f1d615c59bd7d47e8f4e8c09e53583892
 
@@ -11,6 +13,7 @@ packages:
   respeaker_satellite: !include common/respeaker-lite/base.yaml
   sound_sense: !include common/sound_sense.yaml
   timer_display: !include common/voice-timer-display.yaml
+  assist_display: !include common/assist-display.yaml
   # Start voice processing after BLE releases the shared Wi-Fi radio.
   va_connected_wait_for_ble:
     voice_assistant:
