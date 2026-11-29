@@ -4,7 +4,7 @@
 packages:
   room_companion:
     url: https://github.com/fixtse/ESPHome-Room-Companion
-    ref: d391f5305756e5475ea92cefdc8e4621920dc261
+    ref: 124fb8ad036a2cc6f79226d94fbeaeb15de6865c
     refresh: 0s
     files:
       - ONX3248G035.lite.yaml
@@ -12,4 +12,4 @@ packages:
 esphome:
   project:
     name: "fixtse.ESPHome Room Companion ONX3248G035 Lite"
-    version: "2026.11.1.46"
+    version: "2026.11.1.47"
