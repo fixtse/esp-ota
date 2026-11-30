@@ -1,16 +1,16 @@
 {
   "name": "Room Companion 2.8-inch (ONX2432G028)",
-  "version": "2026.11.1.51",
+  "version": "2026.11.1.52",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46314953010-1/onx2432g028.ota.bin",
-        "md5": "2f5789426b45149af33025ba0091504d",
-        "summary": "Firmware 2026.11.1.51; ESPHome 2026.11.1",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46314953010-1"
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46341938683-1/onx2432g028.ota.bin",
+        "md5": "0ee1deaaec66b70ac10f4948d6d5375e",
+        "summary": "Firmware 2026.11.1.52; ESPHome 2026.11.1",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46341938683-1"
       }
     }
   ]
