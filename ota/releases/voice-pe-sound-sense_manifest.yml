@@ -1,16 +1,16 @@
 {
   "name": "Voice PE SoundSense",
-  "version": "2026.11.1.3",
+  "version": "2026.11.1.4",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "c82b410075e1fae94ba7efc06b11a93d",
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46436734523-1/voice-pe-sound-sense.ota.bin",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46436734523-1",
-        "summary": "Firmware 2026.11.1.3; ESPHome 2026.11.1"
+        "md5": "9bb0a3f9863c90c61d91e3d0c95c1c8e",
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46452895915-1/voice-pe-sound-sense.ota.bin",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46452895915-1",
+        "summary": "Firmware 2026.11.1.4; ESPHome 2026.11.1"
       }
     }
   ]
