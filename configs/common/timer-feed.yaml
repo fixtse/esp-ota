@@ -1,0 +1,44 @@
+# Expose the next Assist timer for companion displays. Both voice bases supply
+# va and timer_ringing. Active timers take precedence over paused timers.
+json:
+
+text_sensor:
+  - platform: template
+    id: timer_feed_snapshot
+    name: "Timer feed"
+    icon: mdi:timer-outline
+    update_interval: 1s
+    lambda: |-
+      // Soonest first: active before paused, then by time left.
+      std::vector<const voice_assistant::Timer *> list;
+      for (const auto &timer : id(va).get_timers()) list.push_back(&timer);
+      std::sort(list.begin(), list.end(), [](const voice_assistant::Timer *a, const voice_assistant::Timer *b) {
+        return a->is_active != b->is_active ? a->is_active : a->seconds_left < b->seconds_left;
+      });
+      const bool ringing = id(timer_ringing).state;
+      size_t listed = std::min<size_t>(list.size(), ringing ? 7 : 8);
+      bool names = true;
+      auto snapshot = [&]() {
+        return json::build_json([&](JsonObject root) {
+          root["count"] = list.size() + (ringing ? 1 : 0);
+          auto timers = root["timers"].to<JsonArray>();
+          if (ringing) {
+            auto alarm = timers.add<JsonObject>();
+            alarm["name"] = "";
+            alarm["state"] = "ringing";
+            alarm["duration"] = 0;
+            alarm["remaining"] = 0;
+          }
+          for (size_t i = 0; i < listed; ++i) {
+            auto item = timers.add<JsonObject>();
+            item["name"] = names ? list[i]->name : std::string();
+            item["state"] = list[i]->is_active ? "active" : "paused";
+            item["duration"] = list[i]->total_seconds;
+            item["remaining"] = list[i]->seconds_left;
+          }
+        });
+      };
+      std::string value = snapshot();
+      if (value.size() > 255) { names = false; value = snapshot(); }
+      while (value.size() > 255 && listed > 0) { --listed; value = snapshot(); }
+      return value;

@@ -13,8 +13,7 @@ Assist timers are owned by Home Assistant, so displays control them with Assist
 sentences through `conversation.process` ("pause the pasta timer", "cancel the
 5 minute timer"). The satellite's **Stop timer alarm** button
 (`button.<device>_stop_timer_alarm`, derived from `sensor.<device>_voice_timer`)
-stops a ringing alarm. Room Companion shows every listed timer with
-Pause/Resume/Stop. On the knob, a press pauses/resumes the next timer or stops a
+stops a ringing alarm. On the knob, a press pauses/resumes the next timer or stops a
 ringing alarm, and a ~1 s hold (released before the 2 s exit hold) cancels it.
 Duplicate unnamed timers of the same duration may be ambiguous to Home Assistant.
 
@@ -41,3 +40,19 @@ and flashes at completion. Voice satellite timers can be paused, resumed and can
 Automatic CI passed for source `f4793fc` (regression `42672743885`, attempt 2).
 Release `.21` was published and installed on the knob; physical popup and completion
 flashing behavior remain unverified.
+
+
+## Room Companion panels and KNOB
+
+The same satellites publish a **Timer feed** (`sensor.<device>_timer_feed`) for
+Room Companion and KNOB displays. Select it in the Room Companion Home Assistant
+integration options under **Timer feeds**, then add the resulting countdown
+sensor (`timers` attribute) to the panel (**Timers → Add timer**) or to a slot
+on the knob.
+
+For satellite Assist, select **Assist display** (`sensor.<device>_assist_display`)
+under **Assist activity feeds** in the Room Companion Home Assistant integration,
+then choose the resulting `sensor.<device>_activity` sensor in **Device settings
+→ Assist** (panel) or **Device settings → Assist display** (knob). Use Room
+Companion integration 0.5.1 or newer and firmware with activity attribute
+support (Room Companion 2026.11.1.53+ / KNOB 2026.11.1.9+).
