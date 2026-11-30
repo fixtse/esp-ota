@@ -1,16 +1,16 @@
 {
   "name": "Room Companion 3.5-inch Lite Bluetooth (ONX3248G035)",
-  "version": "2026.11.1.55",
+  "version": "2026.11.1.56",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46465025703-1/onx3248g035_lite_bluetooth.ota.bin",
-        "md5": "e0abd79b893cf936200a1f98cf61b165",
-        "summary": "Firmware 2026.11.1.55; ESPHome 2026.11.1",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46465025703-1"
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46468215341-1/onx3248g035_lite_bluetooth.ota.bin",
+        "md5": "aeea36a773475e8e28a00a5949b442c3",
+        "summary": "Firmware 2026.11.1.56; ESPHome 2026.11.1",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46468215341-1"
       }
     }
   ]
