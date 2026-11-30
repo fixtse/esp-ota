@@ -1,16 +1,16 @@
 {
   "name": "Room Companion 2.8-inch Lite Bluetooth (ONX2432G028)",
-  "version": "2026.11.1.58",
+  "version": "2026.11.1.59",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46486733477-1/onx2432g028_lite_bluetooth.ota.bin",
-        "md5": "e91c93594d97b3f9d76ea45c7f17d59c",
-        "summary": "Firmware 2026.11.1.58; ESPHome 2026.11.1",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46486733477-1"
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46491050116-1/onx2432g028_lite_bluetooth.ota.bin",
+        "md5": "fe734dca53c762e4c4e0ebbc2b64087e",
+        "summary": "Firmware 2026.11.1.59; ESPHome 2026.11.1",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46491050116-1"
       }
     }
   ]
