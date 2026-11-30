@@ -4,7 +4,7 @@
 packages:
   room_companion:
     url: https://github.com/fixtse/ESPHome-Room-Companion
-    ref: d44314cf03ff42b210485aa7025e6217cf611caa
+    ref: fa2fdfdc2d989b1f3774a184b90280c3a45dbeb1
     refresh: 0s
     files:
       - firmware/ONX2432G028.lite.yaml
@@ -12,4 +12,4 @@ packages:
 esphome:
   project:
     name: "fixtse.ESPHome Room Companion ONX2432G028 Lite"
-    version: "2026.11.1.53"
+    version: "2026.11.1.54"
