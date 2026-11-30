@@ -1,16 +1,16 @@
 {
   "name": "OpenNextion Knob by fixtSE",
-  "version": "2026.11.1.12",
+  "version": "2026.11.1.13",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "910f3000a56302126c5e2f6a8eca789f",
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46479648714-1/onx2424g013.ota.bin",
-        "summary": "Firmware 2026.11.1.12; ESPHome 2026.11.1",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46479648714-1"
+        "md5": "c65fc8ee68df0d6c10322545c36b8c83",
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46486733477-1/onx2424g013.ota.bin",
+        "summary": "Firmware 2026.11.1.13; ESPHome 2026.11.1",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46486733477-1"
       }
     }
   ]

@@ -1,16 +1,16 @@
 {
   "name": "Room Companion 3.5-inch Lite (ONX3248G035)",
-  "version": "2026.11.1.57",
+  "version": "2026.11.1.58",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46479648714-1/onx3248g035_lite.ota.bin",
-        "md5": "7a34bae4649f8919b1885e695d90506e",
-        "summary": "Firmware 2026.11.1.57; ESPHome 2026.11.1",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46479648714-1"
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.1-46486733477-1/onx3248g035_lite.ota.bin",
+        "md5": "df0d27f913e7f52c2660ffd9d507897a",
+        "summary": "Firmware 2026.11.1.58; ESPHome 2026.11.1",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.1-46486733477-1"
       }
     }
   ]
