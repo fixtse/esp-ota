@@ -85,8 +85,6 @@ Required IDs in your satellite's base YAML:
   `assist_display_muted` substitution.
 - `configs/common/timer-feed.yaml`: `voice_assistant` with `id: va` and a
   `switch` (or boolean state) with `id: timer_ringing` that is on while a timer
-  alarm is ringing.
-- Optional alarm stop button: expose a template button named `"Stop timer alarm"`
-  (`button.<device>_stop_timer_alarm`) that turns off `timer_ringing` (or also
-  include `configs/common/voice-timer-display.yaml`) so panels and knobs can
-  silence a ringing alarm.
+  alarm is ringing. This package also exposes the **Stop timer alarm** button
+  (`button.<device>_stop_timer_alarm`) so panels and knobs can silence a ringing
+  alarm.

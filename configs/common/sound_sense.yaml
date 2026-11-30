@@ -1,8 +1,7 @@
-# Shared SoundSense package, pinned to the validated freshness/blueprint release.
-# Exposes Sound measurement active and Last audio sample alongside existing entities.
+# Shared SoundSense package, pinned to the validated release.
 packages:
   sound_sense_upstream:
     url: https://github.com/fixtse/ha-voice-sound-sense
-    ref: 4ec14cd99010096d5c1eec8342eace57d63da03f
+    ref: 80a0e0d66acb89bf3070cf7b87c39dbcf490d65f
     files: [sound_sense.yaml]
     refresh: never

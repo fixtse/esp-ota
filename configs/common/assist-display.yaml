@@ -24,7 +24,6 @@ text_sensor:
     id: assist_display
     name: "Assist display"
     icon: mdi:message-processing-outline
-    entity_category: diagnostic
     update_interval: never
 
 script:

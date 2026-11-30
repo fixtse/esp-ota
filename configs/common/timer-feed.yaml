@@ -42,3 +42,14 @@ text_sensor:
       if (value.size() > 255) { names = false; value = snapshot(); }
       while (value.size() > 255 && listed > 0) { --listed; value = snapshot(); }
       return value;
+
+# Lets companion displays stop this device's ringing timer alarm through HA
+# (button.<device>_stop_timer_alarm). Timers themselves are controlled with
+# Assist sentences, because Home Assistant owns them.
+button:
+  - platform: template
+    id: voice_timer_stop_alarm
+    name: "Stop timer alarm"
+    icon: mdi:alarm-off
+    on_press:
+      - switch.turn_off: timer_ringing
