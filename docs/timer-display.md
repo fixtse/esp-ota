@@ -56,3 +56,37 @@ then choose the resulting `sensor.<device>_activity` sensor in **Device settings
 → Assist** (panel) or **Device settings → Assist display** (knob). Use Room
 Companion integration 0.5.1 or newer and firmware with activity attribute
 support (Room Companion 2026.11.1.53+ / KNOB 2026.11.1.9+).
+
+## Adding support to other ESPHome voice satellites
+
+Any custom ESPHome voice satellite can publish the same Assist activity and
+timer feeds by importing the two common packages from this repository:
+
+```yaml
+substitutions:
+  # C++ expression that is true while the satellite's microphone is muted
+  # (for example "id(master_mute_switch).state" on Voice PE,
+  # "id(mic_mute_switch).state" on ReSpeaker Lite, or "false" if unused).
+  assist_display_muted: "false"
+
+packages:
+  room_companion_feeds:
+    url: https://github.com/fixtse/esp-ota
+    ref: main
+    refresh: 0s
+    files:
+      - configs/common/assist-display.yaml
+      - configs/common/timer-feed.yaml
+```
+
+Required IDs in your satellite's base YAML:
+- `configs/common/assist-display.yaml`: `voice_assistant` with `id: va`,
+  announcement `media_player` with `id: external_media_player`, and the
+  `assist_display_muted` substitution.
+- `configs/common/timer-feed.yaml`: `voice_assistant` with `id: va` and a
+  `switch` (or boolean state) with `id: timer_ringing` that is on while a timer
+  alarm is ringing.
+- Optional alarm stop button: expose a template button named `"Stop timer alarm"`
+  (`button.<device>_stop_timer_alarm`) that turns off `timer_ringing` (or also
+  include `configs/common/voice-timer-display.yaml`) so panels and knobs can
+  silence a ringing alarm.
