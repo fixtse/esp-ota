@@ -3,7 +3,7 @@
 packages:
   knob:
     url: https://github.com/fixtse/OpenNextion-KNOB-ESPHome
-    ref: 9813d8e47a7930bf0b03e515452775c6a2fc6594
+    ref: e95399c0211f9ca1d8a3f659639d2f0ce9f78a02
     refresh: 0s
     files:
       - ONX2424G013.yaml
@@ -11,4 +11,4 @@ packages:
 esphome:
   project:
     name: fixtse.OpenNextion-KNOB-ESPHome
-    version: "2026.11.1.7"
+    version: "2026.11.1.8"
