@@ -1,16 +1,16 @@
 {
   "name": "ReSpeaker XVF3800 Satellite",
-  "version": "2026.11.2.0",
+  "version": "2026.11.2.1",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "",
+        "md5": "f8960d5ea9824eb060f2a1853c7cd5b6",
         "path": "respeaker-xvf3800.ota.bin",
         "release_url": "https://github.com/fixtse/esp-ota",
-        "summary": "First build from Respeaker-ESPHome-integration 2026.12.4"
+        "summary": "Enlarged HTTP buffers; firmware 2026.11.2.1; ESPHome 2026.11.2"
       }
     }
   ]
