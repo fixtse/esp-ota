@@ -255,3 +255,7 @@ wifi:
   output_power: 8.5
 
 improv_serial:
+
+dashboard_import:
+  package_import_url: github://fixtse/esp-ota/configs/mini-mmwave-sensor_no_bluetooth-fix-wifi.yaml@main
+  import_full_config: false

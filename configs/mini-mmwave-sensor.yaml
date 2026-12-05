@@ -286,3 +286,7 @@ wifi:
 improv_serial:
 
 captive_portal:
+
+dashboard_import:
+  package_import_url: github://fixtse/esp-ota/configs/mini-mmwave-sensor.yaml@main
+  import_full_config: false

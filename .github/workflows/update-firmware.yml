@@ -113,6 +113,7 @@ jobs:
           path: |
             built/ota/${{ matrix.binary }}
             built/ota/${{ matrix.manifest }}
+            built/factory/${{ matrix.factory }}
             built/firmware-versions/${{ matrix.config }}.txt
             built/firmware-versions/${{ matrix.config }}.source-sha256
 
@@ -153,7 +154,7 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- ota/ firmware-versions/
+          git add -- ota/ factory/ firmware-versions/
           if ! git diff --cached --quiet; then
             if [ "$MIGRATIONS" != '0' ]; then
               git commit -m "Enlarge HTTP buffers for firmware updates"

@@ -12,3 +12,7 @@ esphome:
   project:
     name: fixtse.OpenNextion-KNOB-ESPHome
     version: "2026.11.1.13"
+
+dashboard_import:
+  package_import_url: github://fixtse/esp-ota/configs/onx2424g013.yaml@main
+  import_full_config: false

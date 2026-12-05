@@ -1,10 +1,10 @@
-# Room Companion 3.5-inch rectangular panel, lite: no microphone or speaker.
+# Room Companion 3.5-inch rectangular panel, Lite with Bluetooth Proxy and Bermuda support.
 # Source packages, assets, AGPL license and upstream notices live in this repo.
 # Pin the exact tested source; never build a moving branch into public releases.
 packages:
   room_companion:
     url: https://github.com/fixtse/ESPHome-Room-Companion
-    ref: 1b619e9ebf1a3d19db97fb66fcbe6ae206c00107
+    ref: 77640542c1192a475f8dce688aa40c8be09f3a8d
     refresh: 0s
     files:
       - firmware/ONX3248G035.lite.yaml
@@ -12,4 +12,8 @@ packages:
 esphome:
   project:
     name: "fixtse.ESPHome Room Companion ONX3248G035 Lite"
-    version: "2026.11.1.60"
+    version: "2026.11.2.1"
+
+dashboard_import:
+  package_import_url: github://fixtse/esp-ota/configs/onx3248g035_lite.yaml@main
+  import_full_config: false

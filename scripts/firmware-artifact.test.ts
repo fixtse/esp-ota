@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
-import { findOtaFirmware, validateRoomCompanionOta } from './firmware-artifact.ts';
+import { findFactoryFirmware, findOtaFirmware, validateRoomCompanionOta } from './firmware-artifact.ts';
 
 let buildRoot: string;
 beforeEach(() => { buildRoot = mkdtempSync(join(tmpdir(), 'ota-artifact-test-')); });
@@ -47,6 +47,20 @@ test('rejects a missing artifact or a directory named firmware.ota.bin', () => {
   assert.throws(() => findOtaFirmware(buildRoot, 'mmwave-sensor'), /Missing or empty OTA binary/);
   mkdirSync(join(buildRoot, 'build', 'firmware.ota.bin'), { recursive: true });
   assert.throws(() => findOtaFirmware(buildRoot, 'mmwave-sensor'), /Missing or empty OTA binary/);
+});
+
+test('finds native and PlatformIO factory firmware binaries', () => {
+  const legacy = join(buildRoot, '.pioenvs', 'mmwave-sensor', 'firmware.factory.bin');
+  put(legacy, 'legacy-factory');
+  assert.equal(findFactoryFirmware(buildRoot, 'mmwave-sensor'), legacy);
+  const native = join(buildRoot, 'build', 'firmware.factory.bin');
+  put(native, 'native-factory');
+  assert.equal(findFactoryFirmware(buildRoot, 'mmwave-sensor'), native);
+});
+
+test('rejects missing or empty factory firmware', () => {
+  put(join(buildRoot, 'build', 'firmware.factory.bin'), '');
+  assert.throws(() => findFactoryFirmware(buildRoot, 'mmwave-sensor'), /Missing or empty factory binary/);
 });
 
 test('Room Companion accepts a slot-sized ESP32-S3 application and rejects incompatible images', () => {

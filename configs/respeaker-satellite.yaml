@@ -145,3 +145,7 @@ microphone:
       - script.execute:
           id: process_audio_data
           audio_data: !lambda return x;
+
+dashboard_import:
+  package_import_url: github://fixtse/esp-ota/configs/respeaker-satellite.yaml@main
+  import_full_config: false

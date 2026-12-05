@@ -15,7 +15,7 @@ beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'firmware-release-test-'));
   incoming = join(root, 'incoming');
   calls = [];
-  for (const name of ['ota', 'incoming/ota', 'incoming/firmware-versions']) mkdirSync(join(root, name), { recursive: true });
+  for (const name of ['ota', 'incoming/ota', 'incoming/factory', 'incoming/firmware-versions']) mkdirSync(join(root, name), { recursive: true });
   writeFileSync(join(root, 'firmware_list.txt'), 'one.yaml,one.ota.bin,one_manifest.yml,one\ntwo.yaml,two.ota.bin,two_manifest.yml,two\n');
   for (const name of ['one', 'two']) {
     writeFileSync(join(root, 'ota', `${name}.ota.bin`), 'old image');
@@ -26,6 +26,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 function stage(name: string, version = '2026.10.0.1') {
   const content = Buffer.from(`new:${version}`);
   writeFileSync(join(incoming, 'ota', `${name}.ota.bin`), content);
+  writeFileSync(join(incoming, 'factory', `${name}.factory.bin`), Buffer.from(`factory:${version}`));
   writeFileSync(join(incoming, 'ota', `${name}_manifest.yml`), JSON.stringify({ version, builds: [{ ota: {
     path: `${name}.ota.bin`, md5: createHash('md5').update(content).digest('hex'), summary: 'built',
   } }] }));
@@ -58,6 +59,8 @@ test('first publication stages a raw migration and a release manifest for succes
   assert.equal(legacy.builds[0].ota.path, 'one.ota.bin');
   assert.match(current.builds[0].ota.path, /releases\/download\/esphome-2026\.10\.0-10-1\/one\.ota\.bin$/);
   assert.equal(readFileSync(join(root, 'ota/two.ota.bin'), 'utf8'), 'old image');
+  assert.equal(readFileSync(join(root, 'factory/one.factory.bin'), 'utf8'), 'factory:2026.10.0.1');
+  assert.ok(!existsSync(join(root, 'factory/two.factory.bin')));
   assert.ok(!existsSync(join(root, 'firmware-versions/two.yaml.txt')));
 });
 
@@ -90,6 +93,7 @@ test('upload failure leaves all published images, manifests, and markers unchang
   assert.throws(() => publish(args => { if (args[1] === 'upload') throw new Error('upload failure'); }), /upload failure/);
   assert.equal(readFileSync(join(root, 'ota/one_manifest.yml'), 'utf8'), old);
   assert.ok(!existsSync(join(root, 'ota/releases/one_manifest.yml')));
+  assert.ok(!existsSync(join(root, 'factory/one.factory.bin')));
   assert.ok(!existsSync(join(root, 'firmware-versions/one.yaml.txt')));
 });
 
@@ -102,6 +106,7 @@ test('failed public download verification leaves the active manifest unchanged',
     throw new Error('download mismatch');
   }), /download mismatch/);
   assert.ok(!existsSync(join(root, 'ota/releases/one_manifest.yml')));
+  assert.ok(!existsSync(join(root, 'factory/one.factory.bin')));
   assert.ok(!existsSync(join(root, 'firmware-versions/one.yaml.txt')));
 });
 

@@ -32,6 +32,7 @@ const version = text.match(/version: "([^"\\n]+)"/)[1];
 const out = path.join(mount, '.esphome/build/one/build');
 fs.mkdirSync(out, {recursive: true});
 fs.writeFileSync(path.join(out, 'firmware.ota.bin'), version);
+fs.writeFileSync(path.join(out, 'firmware.factory.bin'), 'factory:' + version);
 `, { mode: 0o755 });
 });
 afterEach(() => rmSync(temp, { recursive: true, force: true }));
@@ -48,6 +49,7 @@ test('build embeds the next revision and stages artifacts without changing the p
   const result = build();
   assert.equal(result.status, 0, result.stderr);
   assert.equal(readFileSync(join(root, 'built/ota/one.ota.bin'), 'utf8'), '2026.10.0.1');
+  assert.equal(readFileSync(join(root, 'built/factory/one.factory.bin'), 'utf8'), 'factory:2026.10.0.1');
   assert.equal(JSON.parse(readFileSync(join(root, 'built/ota/one_manifest.yml'), 'utf8')).version, '2026.10.0.1');
   assert.equal(readFileSync(join(root, 'built/firmware-versions/one.yaml.txt'), 'utf8').trim(), '2026.10.0');
   assert.equal(readFileSync(join(root, 'ota/one_manifest.yml'), 'utf8'), previous);
@@ -69,6 +71,7 @@ test('compile failures do not stage a successful version marker', () => {
   const result = build(true);
   assert.notEqual(result.status, 0);
   assert.ok(!existsSync(join(root, 'built/firmware-versions/one.yaml.txt')));
+  assert.ok(!existsSync(join(root, 'built/factory/one.factory.bin')));
 });
 
 test('cached builds mount dependencies and SCons without importing an old build tree', () => {

@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, write
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { sourceFingerprint } from './firmware-selection.ts';
-import { findOtaFirmware, validateRoomCompanionOta } from './firmware-artifact.ts';
+import { findFactoryFirmware, findOtaFirmware, validateRoomCompanionOta } from './firmware-artifact.ts';
 
 import { getOta, loadFirmwareList, nextFirmwareVersion, readManifest } from './firmware-domain.ts';
 
@@ -69,9 +69,13 @@ try {
     dockerArgs.push('-e', 'PLATFORMIO_BUILD_CACHE_DIR=/build-cache');
   }
   run([...dockerArgs, image, 'compile', entry.config]);
-  const firmware = findOtaFirmware(join(work, 'config', '.esphome', 'build', entry.node), entry.node);
+  const buildRoot = join(work, 'config', '.esphome', 'build', entry.node);
+  const firmware = findOtaFirmware(buildRoot, entry.node);
+  const factoryFirmware = findFactoryFirmware(buildRoot, entry.node);
   console.log(`Using OTA binary: ${firmware}`);
+  console.log(`Using factory binary: ${factoryFirmware}`);
   const content = readFileSync(firmware);
+  const factoryContent = readFileSync(factoryFirmware);
   if (['onx3248g035.yaml', 'onx2432g028.yaml'].includes(entry.config)) validateRoomCompanionOta(content);
   const manifest = structuredClone(published);
   manifest.version = firmwareVersion;
@@ -83,6 +87,8 @@ try {
   mkdirSync(join(root, 'built', 'ota'), { recursive: true });
   writeFileSync(join(root, 'built', 'ota', entry.binary), content);
   writeFileSync(join(root, 'built', 'ota', entry.manifest), `${JSON.stringify(manifest, null, 2)}\n`);
+  mkdirSync(join(root, 'built', 'factory'), { recursive: true });
+  writeFileSync(join(root, 'built', 'factory', entry.factory), factoryContent);
   mkdirSync(join(root, 'built', 'firmware-versions'), { recursive: true });
   writeFileSync(join(root, 'built', 'firmware-versions', `${entry.config}.txt`), `${version}\n`);
   writeFileSync(join(root, 'built', 'firmware-versions', `${entry.config}.source-sha256`),

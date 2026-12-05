@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 export interface FirmwareEntry {
   readonly config: string;
   readonly binary: string;
+  readonly factory: string;
   readonly manifest: string;
   readonly node: string;
   readonly compiler?: string;
@@ -21,8 +22,10 @@ export function loadFirmwareList(path: string): readonly FirmwareEntry[] {
         throw new Error(`Invalid firmware list entry: ${line}`);
       }
       const [config, binary, manifest, node, compiler] = fields;
+      if (!binary.endsWith('.ota.bin')) throw new Error(`Invalid OTA binary name: ${binary}`);
+      const factory = `${binary.slice(0, -'.ota.bin'.length)}.factory.bin`;
       if (compiler && !/^\d{4}\.\d+\.\d+$/.test(compiler)) throw new Error(`Invalid compiler: ${compiler}`);
-      return { config, binary, manifest, node, ...(compiler ? { compiler } : {}) };
+      return { config, binary, factory, manifest, node, ...(compiler ? { compiler } : {}) };
     });
   if (!entries.length) throw new Error('Firmware list is empty');
   for (const key of ['config', 'binary', 'manifest'] as const) {

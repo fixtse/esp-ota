@@ -277,3 +277,7 @@ bluetooth_proxy:
 
 esp32_improv:
   authorizer: none
+
+dashboard_import:
+  package_import_url: github://fixtse/esp-ota/configs/mmWave_sensor.yaml@main
+  import_full_config: false

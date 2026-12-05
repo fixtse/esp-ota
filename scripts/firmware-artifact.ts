@@ -1,20 +1,28 @@
 import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-export function findOtaFirmware(buildRoot: string, node: string): string {
+function findFirmwareBinary(buildRoot: string, node: string, filename: string, label: string): string {
   const candidates = [
     // ESPHome's native ESP-IDF builds (including ESPHome 2026.10).
-    join(buildRoot, 'build', 'firmware.ota.bin'),
+    join(buildRoot, 'build', filename),
     // PlatformIO builds used by older releases and other frameworks.
-    join(buildRoot, '.pioenvs', node, 'firmware.ota.bin'),
+    join(buildRoot, '.pioenvs', node, filename),
   ];
   const firmware = candidates.find(path => {
     if (!existsSync(path)) return false;
     const stat = statSync(path);
     return stat.isFile() && stat.size > 0;
   });
-  if (!firmware) throw new Error(`Missing or empty OTA binary. Checked: ${candidates.join(', ')}`);
+  if (!firmware) throw new Error(`Missing or empty ${label} binary. Checked: ${candidates.join(', ')}`);
   return firmware;
+}
+
+export function findOtaFirmware(buildRoot: string, node: string): string {
+  return findFirmwareBinary(buildRoot, node, 'firmware.ota.bin', 'OTA');
+}
+
+export function findFactoryFirmware(buildRoot: string, node: string): string {
+  return findFirmwareBinary(buildRoot, node, 'firmware.factory.bin', 'factory');
 }
 
 // Room Companion's deployed 16 MB partition table has two 0x7C0000 app slots.

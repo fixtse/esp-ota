@@ -46,10 +46,12 @@ export function publishFirmware(options: PublishOptions): { published: number; m
       const fingerprint = readFileSync(join(incoming, 'firmware-versions', `${entry.config}.source-sha256`), 'utf8').trim();
       const marker = readFileSync(join(incoming, 'firmware-versions', `${entry.config}.txt`), 'utf8').trim();
       const path = join(incoming, 'ota', entry.binary);
+      const factoryPath = join(incoming, 'factory', entry.factory);
       const content = readFileSync(path);
+      const factoryContent = existsSync(factoryPath) ? readFileSync(factoryPath) : Buffer.alloc(0);
       const manifest = readManifest(join(incoming, 'ota', entry.manifest));
       const ota = getOta(manifest, entry.binary);
-      if (!/^[a-f0-9]{64}$/.test(fingerprint) || marker !== (entry.compiler ?? compiler) || !content.length || ota.md5 !== createHash('md5').update(content).digest('hex') ||
+      if (!/^[a-f0-9]{64}$/.test(fingerprint) || marker !== (entry.compiler ?? compiler) || !content.length || !factoryContent.length || ota.md5 !== createHash('md5').update(content).digest('hex') ||
           !new RegExp(`^${marker.replaceAll('.', '\\.')}([.]\\d+)?$`).test(manifest.version)) {
         throw new Error(`Invalid built firmware or checksum: ${entry.config}`);
       }
@@ -61,7 +63,7 @@ export function publishFirmware(options: PublishOptions): { published: number; m
           throw new Error(`Firmware version must increase for ${entry.config}: ${previous} -> ${manifest.version}`);
         }
       }
-      return { entry, path, manifest, marker, fingerprint, size: content.length,
+      return { entry, path, factoryPath, manifest, marker, fingerprint, size: content.length,
         sha256: createHash('sha256').update(content).digest('hex') };
     });
   if (!ready.length) return { published: 0, migrations: 0 };
@@ -95,8 +97,9 @@ export function publishFirmware(options: PublishOptions): { published: number; m
   // advance that new manifest and leave the checkpoint available to every older device.
   let migrations = 0;
   mkdirSync(join(root, 'ota', 'releases'), { recursive: true });
+  mkdirSync(join(root, 'factory'), { recursive: true });
   mkdirSync(join(root, 'firmware-versions'), { recursive: true });
-  for (const { entry, path, manifest, marker, fingerprint } of ready) {
+  for (const { entry, path, factoryPath, manifest, marker, fingerprint } of ready) {
     const releaseManifestPath = join(root, 'ota', 'releases', entry.manifest);
     if (!existsSync(releaseManifestPath) && existsSync(join(root, 'ota', entry.manifest))) {
       const bridge = structuredClone(manifest);
@@ -111,6 +114,7 @@ export function publishFirmware(options: PublishOptions): { published: number; m
     releaseOta.path = `${downloadBase}/${entry.binary}`;
     releaseOta.release_url = releaseUrl;
     writeFileSync(releaseManifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+    copyFileSync(factoryPath, join(root, 'factory', entry.factory));
     writeFileSync(join(root, 'firmware-versions', `${entry.config}.txt`), `${marker}\n`);
     writeFileSync(join(root, 'firmware-versions', `${entry.config}.source-sha256`), `${fingerprint}\n`);
   }
