@@ -6,6 +6,13 @@
 # components, sounds, wake words and XMOS DSP firmware to the same release. To move to a newer
 # upstream release, change respeaker_lite_ref to that release's commit.
 substitutions:
+  # XMOS raw stereo PCM; measure one channel and exclude muted periods and the wake-word warmup.
+  sound_sense_sample_bits: "32"
+  sound_sense_channels: "2"
+  sound_sense_channel: "0"
+  sound_sense_capture_allowed: "!id(mic_mute_switch).state && id(mww).is_ready()"
+  # Room Companion assist display: Start does nothing while muted.
+  assist_display_muted: "id(mic_mute_switch).state"
   name: respeaker-xvf3800
   friendly_name: reSpeaker XVF3800
   # Upstream release 2026.12.4.
@@ -18,6 +25,10 @@ packages:
     refresh: 1d
     files:
       - config/common/respeaker-xvf-satellite-base.yaml
+  # The same fixtse additions as the Voice PE and ReSpeaker Lite firmware.
+  sound_sense: !include common/sound_sense.yaml
+  timer_feed: !include common/timer-feed.yaml
+  assist_display: !include common/assist-display.yaml
   # BLE and Wi-Fi share the radio: start voice processing after BLE releases it.
   va_connected_wait_for_ble:
     voice_assistant:
@@ -73,6 +84,14 @@ improv_ble:
   on_stop:
     - lambda: id(improv_ble_in_progress) = false;
     - script.execute: control_leds
+
+# SoundSense consumes raw 32-bit microphone frames, before 16 kHz resampling.
+microphone:
+  - id: !extend i2s_mics_raw
+    on_data:
+      - script.execute:
+          id: process_audio_data
+          audio_data: !lambda return x;
 
 dashboard_import:
   package_import_url: github://fixtse/esp-ota/configs/respeaker-xvf3800.yaml@main
