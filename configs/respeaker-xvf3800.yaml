@@ -1,0 +1,79 @@
+# ReSpeaker XVF3800 voice satellite.
+#
+# Built from the upstream factory configuration of
+# https://github.com/formatBCE/Respeaker-ESPHome-integration (readme/xvf3800), which replaces the
+# old Respeaker-XVF3800-ESPHome-integration repository. Its base package pins the ESPHome
+# components, sounds, wake words and XMOS DSP firmware to the same release. To move to a newer
+# upstream release, change respeaker_lite_ref to that release's commit.
+substitutions:
+  name: respeaker-xvf3800
+  friendly_name: reSpeaker XVF3800
+  # Upstream release 2026.12.4.
+  respeaker_lite_ref: 5b4e8a6bd95ce9c17ca13182e6b2a1bdb7766acd
+
+packages:
+  respeaker_xvf:
+    url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+    ref: ${respeaker_lite_ref}
+    refresh: 1d
+    files:
+      - config/common/respeaker-xvf-satellite-base.yaml
+  # BLE and Wi-Fi share the radio: start voice processing after BLE releases it.
+  va_connected_wait_for_ble:
+    voice_assistant:
+      on_client_connected:
+        - wait_until:
+            not: ble.enabled
+        - delay: 2s
+
+esphome:
+  project:
+    name: fixtse.Respeaker XVF3800 Satellite
+    version: 2026.11.2.0
+  name_add_mac_suffix: true
+
+# Credential-free factory firmware: Wi-Fi comes from Improv over BLE (press Mute to authorize)
+# or USB serial, and updates come from this repository.
+ota:
+  - platform: esphome
+    id: ota_esphome
+  - platform: http_request
+    id: ota_http_request
+
+http_request:
+  buffer_size_rx: 2048
+  buffer_size_tx: 2048
+
+update:
+  - platform: http_request
+    name: Firmware Update
+    update_interval: 30min
+    source: https://raw.githubusercontent.com/fixtse/esp-ota/refs/heads/main/ota/releases/respeaker_xvf3800_manifest.yml
+
+improv_serial:
+
+wifi:
+  on_connect:
+    - delay: 5s
+    - ble.disable:
+    - script.execute: control_leds
+  on_disconnect:
+    - ble.enable:
+
+esp32_ble:
+
+improv_ble:
+  authorizer: mute_button
+  on_start:
+    - lambda: id(improv_ble_in_progress) = true;
+    - script.execute: control_leds
+  on_provisioned:
+    - lambda: id(improv_ble_in_progress) = false;
+    - script.execute: control_leds
+  on_stop:
+    - lambda: id(improv_ble_in_progress) = false;
+    - script.execute: control_leds
+
+dashboard_import:
+  package_import_url: github://fixtse/esp-ota/configs/respeaker-xvf3800.yaml@main
+  import_full_config: false
