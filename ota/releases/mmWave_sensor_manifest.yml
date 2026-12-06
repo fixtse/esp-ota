@@ -6,6 +6,12 @@
   "builds": [
     {
       "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/mmWave_sensor.factory.bin",
+          "offset": 0
+        }
+      ],
       "ota": {
         "md5": "1c457cbd737d9639f92f414b1ce3ed3a",
         "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.2-47533899973-1/mmWave_sensor.ota.bin",

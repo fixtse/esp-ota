@@ -6,6 +6,12 @@
   "builds": [
     {
       "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/onx3248g035_lite.factory.bin",
+          "offset": 0
+        }
+      ],
       "ota": {
         "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.2-47533899973-1/onx3248g035_lite.ota.bin",
         "md5": "47aac4b4a29c7435390825b1843d877e",

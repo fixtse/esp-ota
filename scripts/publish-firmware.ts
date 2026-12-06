@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { validateRoomCompanionOta } from './firmware-artifact.ts';
 import { fileURLToPath } from 'node:url';
-import { getOta, loadFirmwareList, readManifest } from './firmware-domain.ts';
+import { getOta, loadFirmwareList, readManifest, withFactoryParts } from './firmware-domain.ts';
 
 interface PublishOptions {
   readonly root: string;
@@ -113,7 +113,8 @@ export function publishFirmware(options: PublishOptions): { published: number; m
     const releaseOta = getOta(manifest, entry.binary);
     releaseOta.path = `${downloadBase}/${entry.binary}`;
     releaseOta.release_url = releaseUrl;
-    writeFileSync(releaseManifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+    const releaseManifest = withFactoryParts(manifest, entry.binary, repository, entry.factory);
+    writeFileSync(releaseManifestPath, `${JSON.stringify(releaseManifest, null, 2)}\n`);
     copyFileSync(factoryPath, join(root, 'factory', entry.factory));
     writeFileSync(join(root, 'firmware-versions', `${entry.config}.txt`), `${marker}\n`);
     writeFileSync(join(root, 'firmware-versions', `${entry.config}.source-sha256`), `${fingerprint}\n`);

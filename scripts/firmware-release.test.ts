@@ -58,6 +58,8 @@ test('first publication stages a raw migration and a release manifest for succes
   assert.equal(legacy.version, '2026.10.0.1');
   assert.equal(legacy.builds[0].ota.path, 'one.ota.bin');
   assert.match(current.builds[0].ota.path, /releases\/download\/esphome-2026\.10\.0-10-1\/one\.ota\.bin$/);
+  assert.deepEqual(current.builds[0].parts, [{ path: 'https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/one.factory.bin', offset: 0 }]);
+  assert.equal(legacy.builds[0].parts, undefined);
   assert.equal(readFileSync(join(root, 'ota/two.ota.bin'), 'utf8'), 'old image');
   assert.equal(readFileSync(join(root, 'factory/one.factory.bin'), 'utf8'), 'factory:2026.10.0.1');
   assert.ok(!existsSync(join(root, 'factory/two.factory.bin')));

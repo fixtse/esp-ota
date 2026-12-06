@@ -6,6 +6,12 @@
   "builds": [
     {
       "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/mini_mmWave_sensor_no_bluetooth.factory.bin",
+          "offset": 0
+        }
+      ],
       "ota": {
         "md5": "92c1f39706f8c75658028e9fdcccaa5e",
         "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.2-47533899973-1/mini_mmWave_sensor_no_bluetooth.ota.bin",

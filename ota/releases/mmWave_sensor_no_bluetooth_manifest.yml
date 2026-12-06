@@ -6,6 +6,12 @@
   "builds": [
     {
       "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/mmWave_sensor_no_bluetooth.factory.bin",
+          "offset": 0
+        }
+      ],
       "ota": {
         "md5": "1e2ec3281f69b65baa7e01566d3f1b27",
         "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.2-47533899973-1/mmWave_sensor_no_bluetooth.ota.bin",

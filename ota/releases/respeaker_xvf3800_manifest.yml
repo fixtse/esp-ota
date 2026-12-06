@@ -6,6 +6,12 @@
   "builds": [
     {
       "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/respeaker-xvf3800.factory.bin",
+          "offset": 0
+        }
+      ],
       "ota": {
         "md5": "44c80e68081c830ba9373730a3d2db27",
         "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.2-47536512718-1/respeaker-xvf3800.ota.bin",

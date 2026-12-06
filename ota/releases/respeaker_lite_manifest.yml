@@ -6,6 +6,12 @@
   "builds": [
     {
       "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/respeaker-satellite.factory.bin",
+          "offset": 0
+        }
+      ],
       "ota": {
         "md5": "db96ade828267c563acd019cc5e5a83f",
         "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.2-47533899973-1/respeaker-satellite.ota.bin",

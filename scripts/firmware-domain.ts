@@ -10,7 +10,23 @@ export interface FirmwareEntry {
 }
 export interface FirmwareManifest {
   version: string;
-  builds: { ota?: { md5: string; path: string; summary: string; release_url?: string } }[];
+  builds: {
+    parts?: { path: string; offset: number }[];
+    ota?: { md5: string; path: string; summary: string; release_url?: string };
+  }[];
+}
+
+// Browser installs (ESP Web Tools) read the same manifest as OTA updates and flash the factory
+// image committed next to it. raw.githubusercontent.com sends the CORS headers ESP Web Tools needs;
+// GitHub release assets do not.
+export function withFactoryParts(manifest: FirmwareManifest, binary: string, repository: string, factory: string): FirmwareManifest {
+  const ota = getOta(manifest, binary);
+  const path = `https://raw.githubusercontent.com/${repository}/main/factory/${factory}`;
+  return { ...manifest, builds: manifest.builds.map(build => {
+    if (build.ota !== ota) return build;
+    const { parts: _parts, ota: _ota, ...rest } = build;
+    return { ...rest, parts: [{ path, offset: 0 }], ota };
+  }) };
 }
 
 export function loadFirmwareList(path: string): readonly FirmwareEntry[] {
