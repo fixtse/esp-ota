@@ -1,6 +1,6 @@
 {
   "name": "ReSpeaker XVF3800 Satellite",
-  "version": "2026.11.2.2",
+  "version": "2026.11.3",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
@@ -13,10 +13,10 @@
         }
       ],
       "ota": {
-        "md5": "44c80e68081c830ba9373730a3d2db27",
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.2-47536512718-1/respeaker-xvf3800.ota.bin",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.2-47536512718-1",
-        "summary": "Firmware 2026.11.2.2; ESPHome 2026.11.2"
+        "md5": "970bb0eed73b2442d7f0af7a1dbd4efd",
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.3-48681399842-1/respeaker-xvf3800.ota.bin",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.3-48681399842-1",
+        "summary": "Firmware 2026.11.3; ESPHome 2026.11.3"
       }
     }
   ]
