@@ -1,6 +1,6 @@
 {
   "name": "mini mmWave Sensor",
-  "version": "2026.11.3",
+  "version": "2026.12.0",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
@@ -13,10 +13,10 @@
         }
       ],
       "ota": {
-        "md5": "3011331305a435f538f2a4ab0223e7f2",
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.11.3-48681399842-1/mini_mmWave_sensor_no_bluetooth_fix_wifi.ota.bin",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.11.3-48681399842-1",
-        "summary": "Firmware 2026.11.3; ESPHome 2026.11.3"
+        "md5": "2e5a7acc961fac11d51f70a792e898cc",
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.12.0-49891009011-1/mini_mmWave_sensor_no_bluetooth_fix_wifi.ota.bin",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.12.0-49891009011-1",
+        "summary": "Firmware 2026.12.0; ESPHome 2026.12.0"
       }
     }
   ]
