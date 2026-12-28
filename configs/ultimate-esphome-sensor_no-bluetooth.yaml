@@ -45,14 +45,17 @@ binary_sensor:
       disabled_by_default: true
   - platform: template
     name: "Zone-1 Presence"
+    disabled_by_default: true
     id: zone_1_presence
     device_class: motion
   - platform: template
     name: "Zone-2 Presence"
+    disabled_by_default: true
     id: zone_2_presence
     device_class: motion
   - platform: template
     name: "Zone-3 Presence"
+    disabled_by_default: true
     id: zone_3_presence
     device_class: motion
 
@@ -92,30 +95,42 @@ number:
     zone_1:
       x1:
         name: Zone-1 X1
+        disabled_by_default: true
       y1:
         name: Zone-1 Y1
+        disabled_by_default: true
       x2:
         name: Zone-1 X2
+        disabled_by_default: true
       y2:
         name: Zone-1 Y2
+        disabled_by_default: true
     zone_2:
       x1:
         name: Zone-2 X1
+        disabled_by_default: true
       y1:
         name: Zone-2 Y1
+        disabled_by_default: true
       x2:
         name: Zone-2 X2
+        disabled_by_default: true
       y2:
         name: Zone-2 Y2
+        disabled_by_default: true
     zone_3:
       x1:
         name: Zone-3 X1
+        disabled_by_default: true
       y1:
         name: Zone-3 Y1
+        disabled_by_default: true
       x2:
         name: Zone-3 X2
+        disabled_by_default: true
       y2:
         name: Zone-3 Y2
+        disabled_by_default: true
   - platform: template
     name: "Illuminance OffSet"
     id: illuminance_offset
