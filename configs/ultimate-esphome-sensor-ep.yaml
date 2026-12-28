@@ -46,18 +46,6 @@ binary_sensor:
       name: Moving Target
     has_still_target:
       name: Still Target
-  - platform: template
-    name: "Zone-1 Presence"
-    id: zone_1_presence
-    device_class: motion
-  - platform: template
-    name: "Zone-2 Presence"
-    id: zone_2_presence
-    device_class: motion
-  - platform: template
-    name: "Zone-3 Presence"
-    id: zone_3_presence
-    device_class: motion
 
 button:
   - platform: restart
@@ -75,33 +63,6 @@ number:
     ld2450_id: ld2450_radar
     presence_timeout:
       name: "Timeout"
-    zone_1:
-      x1:
-        name: Zone-1 X1
-      y1:
-        name: Zone-1 Y1
-      x2:
-        name: Zone-1 X2
-      y2:
-        name: Zone-1 Y2
-    zone_2:
-      x1:
-        name: Zone-2 X1
-      y1:
-        name: Zone-2 Y1
-      x2:
-        name: Zone-2 X2
-      y2:
-        name: Zone-2 Y2
-    zone_3:
-      x1:
-        name: Zone-3 X1
-      y1:
-        name: Zone-3 Y1
-      x2:
-        name: Zone-3 X2
-      y2:
-        name: Zone-3 Y2
   - platform: template
     name: "Illuminance OffSet"
     id: illuminance_offset
@@ -207,8 +168,6 @@ select:
     ld2450_id: ld2450_radar
     baud_rate:
       name: "Baud rate"
-    zone_type:
-      name: "Zone Type"
 
 text_sensor:
   - platform: ld2450
@@ -299,45 +258,6 @@ sensor:
       name: Still Target Count
     moving_target_count:
       name: Moving Target Count
-    zone_1:
-      target_count:
-        name: Zone-1 All Target Count
-        id: zone_1_count
-        on_value:
-        - then:
-            - binary_sensor.template.publish:
-                id: zone_1_presence
-                state: !lambda 'return id(zone_1_count).state > 0;'
-      still_target_count:
-        name: Zone-1 Still Target Count
-      moving_target_count:
-        name: Zone-1 Moving Target Count
-    zone_2:
-      target_count:
-        name: Zone-2 All Target Count
-        id: zone_2_count
-        on_value:
-        - then:
-            - binary_sensor.template.publish:
-                id: zone_2_presence
-                state: !lambda 'return id(zone_2_count).state > 0;'
-      still_target_count:
-        name: Zone-2 Still Target Count
-      moving_target_count:
-        name: Zone-2 Moving Target Count
-    zone_3:
-      target_count:
-        name: Zone-3 All Target Count
-        id: zone_3_count
-        on_value:
-        - then:
-            - binary_sensor.template.publish:
-                id: zone_3_presence
-                state: !lambda 'return id(zone_3_count).state > 0;'
-      still_target_count:
-        name: Zone-3 Still Target Count
-      moving_target_count:
-        name: Zone-3 Moving Target Count
 
 # Enable logging
 logger:
