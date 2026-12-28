@@ -96,6 +96,9 @@ api:
             call.perform();
 
 ota:
+  # Direct OTA from the ESPHome dashboard or esptool (LAN).
+  - platform: esphome
+    id: ota_esphome
   - platform: http_request
     id: ota_http_request
 
