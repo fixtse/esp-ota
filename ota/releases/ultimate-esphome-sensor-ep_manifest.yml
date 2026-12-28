@@ -1,0 +1,23 @@
+{
+  "name": "Ultimate ESPHome Sensor (Everything Presence compatible)",
+  "version": "2026.12.2",
+  "home_assistant_domain": "esphome",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "https://raw.githubusercontent.com/fixtse/esp-ota/main/factory/ultimate-esphome-sensor-ep.factory.bin",
+          "offset": 0
+        }
+      ],
+      "ota": {
+        "md5": "b7ae5a84eb8f4fcde0424a939523934c",
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.12.2-52352095901-1/ultimate-esphome-sensor-ep.ota.bin",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.12.2-52352095901-1",
+        "summary": "Firmware 2026.12.2; ESPHome 2026.12.2"
+      }
+    }
+  ]
+}
