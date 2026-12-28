@@ -48,6 +48,22 @@ binary_sensor:
       name: Still Target
 
 button:
+  - platform: template
+    name: "Check Firmware Update"
+    icon: mdi:update
+    entity_category: diagnostic
+    on_press:
+      - script.execute:
+          id: fw_update_with_ble_paused
+          install: false
+  - platform: template
+    name: "Install Firmware Update"
+    icon: mdi:download
+    entity_category: diagnostic
+    on_press:
+      - script.execute:
+          id: fw_update_with_ble_paused
+          install: true
   - platform: restart
     icon: mdi:power-cycle
     name: "Reboot Sensor"
@@ -135,8 +151,10 @@ http_request:
 
 update:
   - platform: http_request
+    id: fw_update
     name: Firmware Update
-    update_interval: 30min
+    # Checked by fw_update_with_ble_paused: TLS to GitHub fails while BLE scans.
+    update_interval: never
     source: https://raw.githubusercontent.com/fixtse/esp-ota/refs/heads/main/ota/releases/ultimate-esphome-sensor-ep_manifest.yml
 
 
@@ -279,6 +297,11 @@ api:
               root["model"]             = "everything-presence-lite";
 
 wifi:
+  on_connect:
+    - delay: 60s
+    - script.execute:
+        id: fw_update_with_ble_paused
+        install: false
 
 improv_serial:
 
@@ -293,6 +316,46 @@ esp32_ble_tracker:
 
 bluetooth_proxy:
   active: true
+
+esp32_ble:
+  id: ble_core
+
+# The Everything Presence logic leaves too little RAM for TLS while the BLE proxy
+# scans, so pause BLE for update checks and installs (as EP Lite firmware does).
+script:
+  - id: fw_update_with_ble_paused
+    mode: single
+    parameters:
+      install: bool
+    then:
+      - esp32_ble_tracker.stop_scan:
+      - delay: 2s
+      - ble.disable:
+      - delay: 3s
+      - component.update: fw_update
+      - delay: 15s
+      - if:
+          condition:
+            lambda: 'return install;'
+          then:
+            - if:
+                condition:
+                  update.is_available:
+                    id: fw_update
+                then:
+                  - update.perform:
+                      id: fw_update
+      - ble.enable:
+      - delay: 2s
+      - esp32_ble_tracker.start_scan:
+          continuous: true
+
+interval:
+  - interval: 30min
+    then:
+      - script.execute:
+          id: fw_update_with_ble_paused
+          install: false
 
 esp32_improv:
   authorizer: none
