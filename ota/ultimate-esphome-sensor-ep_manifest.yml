@@ -1,0 +1,17 @@
+{
+  "name": "Ultimate ESPHome Sensor (Everything Presence compatible)",
+  "version": "2026.12.0",
+  "home_assistant_domain": "esphome",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "ota": {
+        "md5": "",
+        "path": "ultimate-esphome-sensor-ep.ota.bin",
+        "release_url": "https://github.com/fixtse/esp-ota",
+        "summary": "Everything Presence zone configurator compatible"
+      }
+    }
+  ]
+}
