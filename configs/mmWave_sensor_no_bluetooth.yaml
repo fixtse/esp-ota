@@ -39,18 +39,23 @@ binary_sensor:
       name: Presence
     has_moving_target:
       name: Moving Target
+      disabled_by_default: true
     has_still_target:
       name: Still Target
+      disabled_by_default: true
   - platform: template
     name: "Zone-1 Presence"
+    disabled_by_default: true
     id: zone_1_presence
     device_class: motion
   - platform: template
     name: "Zone-2 Presence"
+    disabled_by_default: true
     id: zone_2_presence
     device_class: motion
   - platform: template
     name: "Zone-3 Presence"
+    disabled_by_default: true
     id: zone_3_presence
     device_class: motion
 
@@ -62,10 +67,27 @@ button:
     ld2450_id: ld2450_radar
     factory_reset:
       name: "LD2450 Factory Reset"
+      disabled_by_default: true
     restart:
       name: "LD2450 Restart"
+      disabled_by_default: true
 
 number:
+  - platform: template
+    name: "Installation Angle"
+    id: installation_angle
+    icon: mdi:angle-acute
+    entity_category: config
+    unit_of_measurement: "°"
+    min_value: -90
+    max_value: 90
+    step: 1
+    mode: box
+    optimistic: true
+    restore_value: true
+    initial_value: 0
+    on_value:
+      - script.execute: publish_all_target_positions
   - platform: ld2450
     ld2450_id: ld2450_radar
     presence_timeout:
@@ -73,30 +95,42 @@ number:
     zone_1:
       x1:
         name: Zone-1 X1
+        disabled_by_default: true
       y1:
         name: Zone-1 Y1
+        disabled_by_default: true
       x2:
         name: Zone-1 X2
+        disabled_by_default: true
       y2:
         name: Zone-1 Y2
+        disabled_by_default: true
     zone_2:
       x1:
         name: Zone-2 X1
+        disabled_by_default: true
       y1:
         name: Zone-2 Y1
+        disabled_by_default: true
       x2:
         name: Zone-2 X2
+        disabled_by_default: true
       y2:
         name: Zone-2 Y2
+        disabled_by_default: true
     zone_3:
       x1:
         name: Zone-3 X1
+        disabled_by_default: true
       y1:
         name: Zone-3 Y1
+        disabled_by_default: true
       x2:
         name: Zone-3 X2
+        disabled_by_default: true
       y2:
         name: Zone-3 Y2
+        disabled_by_default: true
 
 output:
   - platform: ledc
@@ -114,6 +148,17 @@ light:
     restore_mode: ALWAYS_OFF
 
 switch:
+  - platform: template
+    name: "Upside Down Mounting"
+    id: upside_down_mounting
+    icon: mdi:flip-horizontal
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - script.execute: publish_all_target_positions
+    on_turn_off:
+      - script.execute: publish_all_target_positions
   - platform: ld2450
     ld2450_id: ld2450_radar
     bluetooth:
@@ -126,29 +171,94 @@ select:
     ld2450_id: ld2450_radar
     baud_rate:
       name: "Baud rate"
+      disabled_by_default: true
     zone_type:
       name: "Zone Type"
+      disabled_by_default: true
 
 text_sensor:
   - platform: ld2450
     ld2450_id: ld2450_radar
     version:
       name: "LD2450 Firmware"
+      disabled_by_default: true
     mac_address:
       name: "LD2450 BT MAC"
+      disabled_by_default: true
     target_1:
       direction:
         name: "Target-1 Direction"
+        disabled_by_default: true
     target_2:
       direction:
         name: "Target-2 Direction"
+        disabled_by_default: true
     target_3:
       direction:
         name: "Target-3 Direction"
+        disabled_by_default: true
 
 sensor:
+  - platform: template
+    name: Target-1 X
+    id: target_1_x
+    unit_of_measurement: mm
+    icon: mdi:focus-field-horizontal
+    accuracy_decimals: 0
+  - platform: template
+    name: Target-1 Y
+    id: target_1_y
+    unit_of_measurement: mm
+    icon: mdi:focus-field-vertical
+    accuracy_decimals: 0
+  - platform: template
+    name: Target-1 Angle
+    disabled_by_default: true
+    id: target_1_angle
+    unit_of_measurement: "°"
+    icon: mdi:angle-acute
+    accuracy_decimals: 1
+  - platform: template
+    name: Target-2 X
+    id: target_2_x
+    unit_of_measurement: mm
+    icon: mdi:focus-field-horizontal
+    accuracy_decimals: 0
+  - platform: template
+    name: Target-2 Y
+    id: target_2_y
+    unit_of_measurement: mm
+    icon: mdi:focus-field-vertical
+    accuracy_decimals: 0
+  - platform: template
+    name: Target-2 Angle
+    disabled_by_default: true
+    id: target_2_angle
+    unit_of_measurement: "°"
+    icon: mdi:angle-acute
+    accuracy_decimals: 1
+  - platform: template
+    name: Target-3 X
+    id: target_3_x
+    unit_of_measurement: mm
+    icon: mdi:focus-field-horizontal
+    accuracy_decimals: 0
+  - platform: template
+    name: Target-3 Y
+    id: target_3_y
+    unit_of_measurement: mm
+    icon: mdi:focus-field-vertical
+    accuracy_decimals: 0
+  - platform: template
+    name: Target-3 Angle
+    disabled_by_default: true
+    id: target_3_angle
+    unit_of_measurement: "°"
+    icon: mdi:angle-acute
+    accuracy_decimals: 1
   - platform: wifi_signal
     name: "WiFi Signal"
+    disabled_by_default: true
     icon: "mdi:wifi"
     unit_of_measurement: "dB"
     update_interval: 60s
@@ -156,52 +266,92 @@ sensor:
     ld2450_id: ld2450_radar
     target_count:
       name: Presence Target Count
+      disabled_by_default: true
     still_target_count:
       name: Still Target Count
+      disabled_by_default: true
     moving_target_count:
       name: Moving Target Count
+      disabled_by_default: true
     target_1:
+      # Raw radar coordinates; Target-1 X/Y/Angle below apply the installation position.
       x:
-        name: Target-1 X
+        id: target_1_x_raw
+        internal: true
+        on_value:
+          - script.execute:
+              id: publish_target_position
+              n: 1
       y:
-        name: Target-1 Y
+        id: target_1_y_raw
+        internal: true
+        on_value:
+          - script.execute:
+              id: publish_target_position
+              n: 1
       speed:
         name: Target-1 Speed
-      angle:
-        name: Target-1 Angle
+        disabled_by_default: true
       distance:
         name: Target-1 Distance
+        disabled_by_default: true
       resolution:
         name: Target-1 Resolution
+        disabled_by_default: true
     target_2:
+      # Raw radar coordinates; Target-2 X/Y/Angle below apply the installation position.
       x:
-        name: Target-2 X
+        id: target_2_x_raw
+        internal: true
+        on_value:
+          - script.execute:
+              id: publish_target_position
+              n: 2
       y:
-        name: Target-2 Y
+        id: target_2_y_raw
+        internal: true
+        on_value:
+          - script.execute:
+              id: publish_target_position
+              n: 2
       speed:
         name: Target-2 Speed
-      angle:
-        name: Target-2 Angle
+        disabled_by_default: true
       distance:
         name: Target-2 Distance
+        disabled_by_default: true
       resolution:
         name: Target-2 Resolution
+        disabled_by_default: true
     target_3:
+      # Raw radar coordinates; Target-3 X/Y/Angle below apply the installation position.
       x:
-        name: Target-3 X
+        id: target_3_x_raw
+        internal: true
+        on_value:
+          - script.execute:
+              id: publish_target_position
+              n: 3
       y:
-        name: Target-3 Y
+        id: target_3_y_raw
+        internal: true
+        on_value:
+          - script.execute:
+              id: publish_target_position
+              n: 3
       speed:
         name: Target-3 Speed
-      angle:
-        name: Target-3 Angle
+        disabled_by_default: true
       distance:
         name: Target-3 Distance
+        disabled_by_default: true
       resolution:
         name: Target-3 Resolution
+        disabled_by_default: true
     zone_1:
       target_count:
         name: Zone-1 All Target Count
+        disabled_by_default: true
         id: zone_1_count
         on_value:
         - then:
@@ -210,11 +360,14 @@ sensor:
                 state: !lambda 'return id(zone_1_count).state > 0;'
       still_target_count:
         name: Zone-1 Still Target Count
+        disabled_by_default: true
       moving_target_count:
         name: Zone-1 Moving Target Count
+        disabled_by_default: true
     zone_2:
       target_count:
         name: Zone-2 All Target Count
+        disabled_by_default: true
         id: zone_2_count
         on_value:
         - then:
@@ -223,11 +376,14 @@ sensor:
                 state: !lambda 'return id(zone_2_count).state > 0;'
       still_target_count:
         name: Zone-2 Still Target Count
+        disabled_by_default: true
       moving_target_count:
         name: Zone-2 Moving Target Count
+        disabled_by_default: true
     zone_3:
       target_count:
         name: Zone-3 All Target Count
+        disabled_by_default: true
         id: zone_3_count
         on_value:
         - then:
@@ -236,8 +392,10 @@ sensor:
                 state: !lambda 'return id(zone_3_count).state > 0;'
       still_target_count:
         name: Zone-3 Still Target Count
+        disabled_by_default: true
       moving_target_count:
         name: Zone-3 Moving Target Count
+        disabled_by_default: true
 
 # Enable logging
 logger:
@@ -271,3 +429,41 @@ captive_portal:
 dashboard_import:
   package_import_url: github://fixtse/esp-ota/configs/mmWave_sensor_no_bluetooth.yaml@main
   import_full_config: false
+
+# Installation position: mirror X when mounted upside down, then rotate by the
+# installation angle (positive = sensor turned clockwise seen from the front).
+script:
+  - id: publish_target_position
+    mode: parallel
+    max_runs: 6
+    parameters:
+      n: int
+    then:
+      - lambda: |-
+          sensor::Sensor *raw_x[] = {id(target_1_x_raw), id(target_2_x_raw), id(target_3_x_raw)};
+          sensor::Sensor *raw_y[] = {id(target_1_y_raw), id(target_2_y_raw), id(target_3_y_raw)};
+          sensor::Sensor *out_x[] = {id(target_1_x), id(target_2_x), id(target_3_x)};
+          sensor::Sensor *out_y[] = {id(target_1_y), id(target_2_y), id(target_3_y)};
+          sensor::Sensor *out_a[] = {id(target_1_angle), id(target_2_angle), id(target_3_angle)};
+          if (n < 1 || n > 3) return;
+          const int i = n - 1;
+          const float x0 = raw_x[i]->state;
+          const float y0 = raw_y[i]->state;
+          if (std::isnan(x0) || std::isnan(y0)) {
+            out_x[i]->publish_state(NAN);
+            out_y[i]->publish_state(NAN);
+            out_a[i]->publish_state(NAN);
+            return;
+          }
+          const float x1 = id(upside_down_mounting).state ? -x0 : x0;
+          const float a = id(installation_angle).state * M_PI / 180.0f;
+          const float x = x1 * cosf(a) + y0 * sinf(a);
+          const float y = y0 * cosf(a) - x1 * sinf(a);
+          if (out_x[i]->state != roundf(x)) out_x[i]->publish_state(roundf(x));
+          if (out_y[i]->state != roundf(y)) out_y[i]->publish_state(roundf(y));
+          out_a[i]->publish_state(atan2f(-x, y) * 180.0f / M_PI);
+  - id: publish_all_target_positions
+    then:
+      - script.execute: {id: publish_target_position, n: 1}
+      - script.execute: {id: publish_target_position, n: 2}
+      - script.execute: {id: publish_target_position, n: 3}
