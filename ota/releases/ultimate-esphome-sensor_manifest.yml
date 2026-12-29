@@ -1,6 +1,6 @@
 {
   "name": "Ultimate ESPHome Sensor",
-  "version": "2026.12.3",
+  "version": "2026.12.3.1",
   "home_assistant_domain": "esphome",
   "new_install_prompt_erase": false,
   "builds": [
@@ -13,10 +13,10 @@
         }
       ],
       "ota": {
-        "md5": "b253b2bf36d58295573e94645ddca333",
-        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.12.3-52425999833-1/ultimate-esphome-sensor.ota.bin",
-        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.12.3-52425999833-1",
-        "summary": "Firmware 2026.12.3; ESPHome 2026.12.3"
+        "md5": "bcd7e0f707bfeafebcd0ecad529f61e5",
+        "path": "https://github.com/fixtse/esp-ota/releases/download/esphome-2026.12.3-52432725647-1/ultimate-esphome-sensor.ota.bin",
+        "release_url": "https://github.com/fixtse/esp-ota/releases/tag/esphome-2026.12.3-52432725647-1",
+        "summary": "Firmware 2026.12.3.1; ESPHome 2026.12.3"
       }
     }
   ]
