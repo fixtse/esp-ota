@@ -409,6 +409,8 @@ ota:
     id: ota_esphome
   - platform: http_request
     id: ota_http_request
+    on_error:
+      - script.execute: retry_firmware_update
 
 http_request:
   buffer_size_rx: 2048
@@ -417,6 +419,7 @@ http_request:
 update:
   - platform: http_request
     name: Firmware Update
+    id: firmware_update
     update_interval: 30min
     source: https://raw.githubusercontent.com/fixtse/esp-ota/refs/heads/main/ota/releases/mmWave_sensor_manifest.yml
 
@@ -446,6 +449,24 @@ dashboard_import:
 # Installation position: mirror X when mounted upside down, then rotate by the
 # installation angle (positive = sensor turned clockwise seen from the front).
 script:
+  # A download can fail on a brief network problem, such as a lost DNS reply.
+  # Nothing has been activated then, so try again before giving up.
+  - id: retry_firmware_update
+    mode: single
+    then:
+      - delay: 2s
+      # Leave the radio to Wi-Fi during the retries
+      - esp32_ble_tracker.stop_scan:
+      - repeat:
+          count: 3
+          then:
+            - delay: 5s
+            - logger.log: "Retrying the firmware update"
+            # Restarts the device when it succeeds
+            - update.perform: firmware_update
+            - delay: 1s
+      - esp32_ble_tracker.start_scan:
+          continuous: true
   - id: publish_target_position
     mode: parallel
     max_runs: 6
